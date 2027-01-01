@@ -692,3 +692,104 @@ canvas.du-dither { position: fixed; inset: 0; width: 100vw; height: 100vh; point
 
 /* Infinite directory: a tiny sentinel is not a card and never takes a grid cell. */
 .hp-more-sentinel{height:1px;width:100%;pointer-events:none}
+
+/* ==========================================================================
+   Mobile polish (2027-01) — phones ≤640px
+   Same palette and type; tighter rhythm, larger tap targets, a two-column
+   category directory and room for the floating MOSS launcher.
+   Desktop and tablet rules above are left untouched.
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* header: easier to tap without changing its visual height */
+  .hp-brand { min-height: 42px; }
+  #c-lib { min-height: 40px; padding-inline: 10px; }
+  .hp-lang { padding: 2px; }
+  .hp-lang button { min-width: 34px; min-height: 34px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; }
+  .hp-theme { min-width: 44px; min-height: 40px; padding: 3px 6px; }
+  #c-pop { top: 62px; left: 10px; right: 10px; width: auto; max-width: none; padding: 8px; border-radius: 18px;
+    box-shadow: 0 26px 64px -16px #08040247, 0 4px 14px #18140814; }
+  #c-pop > a { padding: 12px 10px; gap: 11px; }
+  #c-pop > a + a { margin-top: 2px; }
+  .c-mobile { gap: 6px; padding: 8px 2px 2px; }
+  .c-mobile a { flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center;
+    border-radius: 10px; font-size: 13px; color: var(--fg2); }
+  .c-mobile a:hover, .c-mobile a:active { background: var(--chip); color: var(--fg); }
+
+  /* section rhythm */
+  .hp-block { padding-top: 52px; }
+  .hp-block-hd { margin-bottom: 22px; }
+  .hp-block-hd.hp-row { gap: 12px; align-items: flex-start; }
+  .hp-kicker { margin-bottom: 8px; font-size: 11px; letter-spacing: 1.3px; }
+  .hp-block-hd h2, .hp-who, .hp-cat-hd h1 { font-size: clamp(26px, 7.4vw, 34px); line-height: 1.15; }
+  .hp-sub { font-size: 15px; line-height: 1.6; }
+  .hp-text-link { font-size: 13px; padding-bottom: 3px; }
+
+  /* browse: the 11 categories become a compact, scannable 2-column grid */
+  .hp-types { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 16px; }
+  .hp-type:last-child:nth-child(11) { grid-column: 1 / -1; }
+  .hp-type { padding: 13px 13px; gap: 8px; }
+  .hp-type b { font-size: 14px; }
+  .hp-type-r { gap: 6px; }
+  .hp-type-r > span { font-size: 11px; }
+  .hp-type svg { width: 14px; height: 14px; }
+  /* collection cards: separate cards instead of a dense table on phones */
+  .hp-sets { gap: 8px; border: 0; border-radius: 0; overflow: visible; margin-top: 18px; }
+  .hp-set-row { border-radius: 14px; padding: 13px 12px 14px; gap: 5px; outline: 1px solid var(--line); }
+  .hp-set-row b { font-size: 15px; }
+  .hp-set-row p { font-size: 12.5px; line-height: 1.55; }
+  .hp-set-row > span:last-child { font-size: 10.5px; }
+  .hp-set-row .hp-pn { font-size: 11px; }
+
+  /* principles, steps and the code preview */
+  .hp-cards4, .hp-steps { border-radius: 16px; }
+  .hp-pcard, .hp-step { padding: 18px 16px 20px; }
+  .hp-pcard .hp-pn, .hp-step .hp-pn { margin-bottom: 12px; }
+  .hp-pcard h3, .hp-step h3 { font-size: 16px; }
+  .hp-pcard p, .hp-step p { margin-top: 6px; font-size: 13.5px; line-height: 1.62; }
+  .hp-code pre { height: 190px; padding: 16px 18px; font-size: 12px; line-height: 1.7; }
+  .hp-code-hd { padding: 8px 10px 8px 16px; }
+  .hp-code-hd .hp-copy { min-height: 40px; padding: 7px 12px; }
+  .hp-code-note { padding: 12px 16px 14px; font-size: 12px; gap: 10px; }
+
+  /* FAQ */
+  .hp-faq summary { padding: 16px 2px; font-size: 15.5px; }
+  .hp-faq details p { margin: -2px 2px 18px; font-size: 14px; line-height: 1.65; }
+
+  /* footer: readable, with breathing room for the floating MOSS launcher */
+  .hp-foot { flex-direction: column; gap: 10px; padding: 22px 0 calc(92px + env(safe-area-inset-bottom));
+    font-size: 12.5px; line-height: 1.6; }
+  .hp-foot-links { gap: 8px 14px; }
+  .hp-foot a { display: inline-flex; align-items: center; min-height: 40px; }
+
+  /* components page: thumb-friendly filters, compact intro, list ends above MOSS */
+  .hp-cat { padding-left: 14px; padding-right: 14px; }
+  .hp-side { padding-top: 12px; gap: 8px; }
+  .hp-search { margin-bottom: 0; }
+  .hp-search input { height: 44px; font-size: 16px; border-radius: 14px; }
+  .hp-search kbd { display: none; }
+  .hp-fgroup { gap: 8px; padding-bottom: 4px; }
+  .hp-fbtn { min-height: 38px; padding: 8px 14px; font-size: 13px; }
+  .hp-main { padding-top: 18px; padding-bottom: 96px; }
+  .hp-cat-hd p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; }
+  .hp-bar { top: 60px; min-height: 46px; margin: 12px 0; padding: 8px 0; gap: 8px; }
+  .hp-chip { min-height: 32px; padding: 6px 10px 6px 12px; font-size: 12px; }
+  .hp-count { font-size: 12.5px; }
+  .hp-cat .hp-items { gap: 18px 10px; }
+  .hp-feature-heading { font-size: 13.5px; margin-bottom: 10px; }
+  .hp-cat-hd + .hp-wide-item { margin-top: 18px; }
+}
+
+@media (max-width: 374px) {
+  .hp-foot { font-size: 12px; }
+  .hp-type { padding: 12px 11px; }
+  .hp-type b { font-size: 13px; }
+  .hp-set-row { padding: 12px 11px 13px; }
+}
+
+/* Narrow phones: give the wordmark breathing room by slimming only the theme switch. */
+@media (max-width: 380px) {
+  .hp-nav-in { gap: 6px; }
+  .hp-brand { gap: 5px; }
+  .hp-theme { padding: 3px 4px; }
+  .hp-theme .dn { zoom: .42; }
+}
