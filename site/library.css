@@ -153,3 +153,45 @@ html[data-mode=creative] .c-brands{
  #agent-support:not([hidden]) { animation:invite-in .24s var(--ease) }
  @keyframes invite-in { from { opacity:0; transform:translateY(-4px) } }
 }
+
+/* ==========================================================================
+   Mobile polish (2027-01) for the homepage and agent/install section.
+   Loaded after site.css so these refine the earlier ≤640px rules above.
+   ========================================================================== */
+@media (max-width: 640px) {
+  .hp-hero { padding-top: 38px; }
+  .c-switch { margin-bottom: 20px; }
+  .c-switch button { height: 36px; padding-inline: 14px; }
+  html:lang(zh) .hp-hero h1 { font-size: clamp(30px, 8.8vw, 40px); line-height: 1.16; letter-spacing: -.045em; text-wrap: balance; }
+  html:lang(en) .hp-hero h1 { font-size: clamp(30px, 9vw, 40px); line-height: 1.06; text-wrap: balance; }
+  .hp-lede { font-size: 15px; line-height: 1.62; max-width: 92%; margin-top: 14px; }
+  .hp-hero .hp-ctas { margin-top: 20px; gap: 8px; }
+  .hp-hero .hp-ctas a { height: 44px; font-size: 13.5px; padding-inline: 14px; }
+  .hp-window { margin-top: 30px; border-radius: 20px; box-shadow: 0 24px 48px -26px #00000040; }
+  .hp-window .hp-items { gap: 10px; padding: 10px 10px 14px; }
+  .hp-window .hp-tile { border-radius: 12px; }
+
+  /* install / agent section */
+  .hp-agent { margin-bottom: 36px; }
+  .hp-connect { border-radius: 16px; }
+  .hp-method, .hp-try { padding: 15px 14px; gap: 10px 12px; }
+  .hp-method h3 { font-size: 17px; }
+  .hp-method code, .hp-method p, #agent-prompt { font-size: 12.5px; line-height: 1.6; }
+  .hp-connect button { min-height: 40px; padding: 10px 12px; font-size: 12.5px; }
+  .hp-try { font-size: 13px; }
+}
+
+@media (max-width: 374px) {
+  .c-switch button { padding-inline: 10px; gap: 5px; font-size: 12.5px; }
+  .c-switch small { display: none; }
+  html:lang(zh) .hp-hero h1, html:lang(en) .hp-hero h1 { font-size: 29px; }
+  .hp-hero .hp-ctas a { padding-inline: 11px; font-size: 12.5px; }
+}
+
+/* Match the narrow-phone header refinement in site.css (this file loads after it). */
+@media (max-width: 380px) {
+  .hp-nav-in { gap: 6px; }
+  .hp-brand { gap: 5px; }
+  .hp-theme { padding: 3px 4px; }
+  .hp-theme .dn { zoom: .42; }
+}
