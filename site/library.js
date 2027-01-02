@@ -64,7 +64,7 @@ function show(mode,animate){
   els.forEach((e,i)=>{e.getAnimations().forEach(a=>a.cancel());e.animate([{opacity:0,transform:'translateY(13px)'},{opacity:1,transform:'none'}],{duration:430,delay:i*42,fill:'backwards',easing:'cubic-bezier(.2,.7,.25,1)'})})
  }
 }
-for(const b of seg.children)b.onclick=()=>{if(b.dataset.view===root.dataset.mode)return;history.replaceState(null,'','#'+b.dataset.view);show(b.dataset.view,true)}
+for(const b of seg.children)b.onclick=()=>{if(b.dataset.view===root.dataset.mode)return;history.replaceState(null,'','#'+b.dataset.view);show(b.dataset.view,true);drift(true)}
 seg.onkeydown=e=>{
  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
  e.preventDefault()
@@ -81,10 +81,13 @@ addEventListener('hashchange',()=>{
 })
 // One continuous background across all three library sections.
 const canvas=$('#motion'),ctx=canvas.getContext('2d')
-let w,h,last=0,active=true
-function size(){const d=Math.min(devicePixelRatio||1,matchMedia('(max-width:680px)').matches?1.25:2);w=canvas.offsetWidth;h=canvas.offsetHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);position();paint(performance.now())}
-function paint(ms){
- const t=reduce.matches?0:ms*.00038
+// Repainting this full-width layer is costly without a fast GPU. It drifts for a few seconds,
+// settles, then stays still. Slow devices stop early and keep the same picture.
+const DRIFT=6000,EASE=1800
+let w,h,active=true,raf=0,phase=0,spent=0,last=0,drawn=0,frames=0,since=0,late=0
+function size(){const d=Math.min(devicePixelRatio||1,1.25);w=canvas.offsetWidth;h=canvas.offsetHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);position();paint()}
+function paint(){
+ const t=phase
  const small=w<680
  ctx.clearRect(0,0,w,h)
  for(let side=0;side<2;side++){
@@ -103,8 +106,31 @@ function paint(ms){
   ctx.restore()
  }
 }
-function loop(ms){if(active&&!document.hidden&&!reduce.matches&&ms-last>(w<680?66:40)){last=ms;paint(ms)}requestAnimationFrame(loop)}
-new IntersectionObserver(([e])=>active=e.isIntersecting).observe(canvas)
+function loop(ms){
+ raf=0
+ const gap=last?ms-last:16
+ last=ms
+ // Judge by frame rate over half a second: slow devices mix quick and very long frames.
+ frames++
+ if(!since)since=ms
+ else if(ms-since>=500){
+  late=frames*1000/(ms-since)<36?late+1:0
+  frames=0;since=ms
+  if(late>1)spent=DRIFT
+ }
+ if(!active||reduce.matches||spent>=DRIFT)return
+ const step=Math.min(gap,50)
+ spent+=step
+ phase+=step*.00038*Math.min(1,Math.max(0,DRIFT-spent)/EASE)
+ if(ms-drawn>(w<680?66:40)){drawn=ms;paint()}
+ raf=requestAnimationFrame(loop)
+}
+function drift(restart){
+ if(restart)spent=0
+ if(raf||!active||reduce.matches||spent>=DRIFT)return
+ last=frames=since=late=0;raf=requestAnimationFrame(loop)
+}
+new IntersectionObserver(([e])=>{active=e.isIntersecting;drift()}).observe(canvas)
 new ResizeObserver(position).observe(seg)
-addEventListener('resize',size);size();show(root.dataset.mode,false);requestAnimationFrame(loop)
+addEventListener('resize',size);size();show(root.dataset.mode,false);drift()
 })()

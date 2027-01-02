@@ -22,6 +22,13 @@ header,footer,.intro,.views,nav,nav a,.post,.book-head,.book-foot,.divider,.tool
 header,footer,.intro,.post,.book-head,.book-foot,.divider,.tools,.hours,.film span{justify-content:space-between}
 header{height:80px}
 header .hp-brand{color:#0d0d0d}
+/* the edition, set like the PRO mark on DawnUI Pro */
+.paper>header .hp-brand::after {
+  content: "FREE"; font: 750 10px/1.05 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .055em;
+  color: #1b1007; background: #ff9b52; padding: 4px 5px 3px; border-radius: 5px; margin-left: -3px;
+}
+@media (max-width: 540px) { .paper>header .hp-brand::after { margin-left: 0; font-size: 9px; } }
+@media (max-width: 365px) { .paper>header .hp-brand::after { padding-inline: 3px; font-size: 8px; } }
 #piece-bento .hp-brand{color:#0d0d0d}
 #piece-bento .hp-dawn{stroke:#0d0d0d;stroke-width:1.5px;paint-order:stroke}
 #piece-atlas .hp-brand{color:#f2f2f2}

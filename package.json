@@ -10,6 +10,8 @@
     "agent:serve": "node mcp/local.mjs",
     "build:npm": "node scripts/build-npm.mjs",
     "registry": "node scripts/registry.mjs",
+    "manifest": "node scripts/library-manifest.mjs",
+    "stamp": "node scripts/library-manifest.mjs --stamp",
     "test": "node --test tests/*.test.mjs",
     "check:exports": "node scripts/check-exports.mjs",
     "build:site": "node scripts/build-tactile-site.mjs && node scripts/site-assets.mjs && node scripts/build-npm.mjs .site-assets/downloads",

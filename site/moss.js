@@ -1,6 +1,7 @@
 /*
  DawnUI / on-page guide; no network inference, no microphone, no model replacement.
- Runs the original local document in a same-origin iframe, on first open on mobile.
+ Runs the original local document in a same-origin iframe. The file is large, so it loads on
+ first hover, focus or open; until then the launcher shows the still picture from moss.css.
 */
 (()=>{
 'use strict';
@@ -9,7 +10,7 @@ const G=Gallery,home=document.querySelector('.hp-hero');
 const navEl=document.querySelector('.hp-nav');
 if(!navEl)return;
 const GALLERY_URL=new URL('../components/',document.currentScript.src).href;
-const VIEWER=new URL('moss/viewer.html',document.currentScript.src).href;
+const VIEWER=new URL(window.DawnManifest?.viewer||'moss/viewer.html',document.currentScript.src).href;
 const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9\u3400-\u9fff.]+/g,' ').trim();
 const compact=s=>norm(s).replaceAll(' ','');
 const dict=[
@@ -538,6 +539,9 @@ document.addEventListener('focusin',e=>{
  if(!pane.hidden&&!Z.open&&!pane.contains(e.target)&&!rack.contains(e.target)&&!$('zoom').contains(e.target)&&!e.target.matches('textarea[readonly]'))close(false)
 });
 decorate();adjust();
-if(!phone.matches)requestAnimationFrame(mount);
-phone.addEventListener('change',()=>{if(!phone.matches)mount()})
+// A short dwell keeps a pointer that is only passing by from starting the download.
+let dwell=0;
+rack.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!phone.matches)dwell=setTimeout(mount,140)});
+rack.addEventListener('pointerleave',()=>clearTimeout(dwell));
+openBtn.addEventListener('focus',()=>{if(!phone.matches&&openBtn.matches(':focus-visible'))mount()})
 })();

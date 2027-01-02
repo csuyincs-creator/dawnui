@@ -29,6 +29,12 @@ npm run check:site
 npm run check:mcp
 ```
 
+首页和组件页只先加载组件清单 `site/library-manifest.js`，各合集的代码由 `site/library-loader.js` 按需加载。带内容哈希 `?v=` 的脚本和样式由 `_headers` 设为长期缓存，因此改动后必须更新哈希，否则 `npm test` 和构建会报错：
+
+- 改了任何 CSS、JS 或 `site/moss/viewer.html`：运行 `npm run stamp`。
+- 增删组件，或改了组件名称、说明：先运行 `npm run manifest`（需 Chrome，会同时更新哈希和 `lib/set-07-site.js`），再运行 registry。
+- 改了 `lib/set-07/` 下的文件：同样运行 `npm run manifest`。
+
 组件变动时，先在安装 Chrome 的机器上运行 npm run registry，审查导出文件并纳入同一提交。两项服务发布后分别记录版本号。回退可在 Cloudflare 控制台选择对应服务的历史版本，或检出稳定提交后重新构建和部署。
 
 官网发布目录由 scripts/site-assets.mjs 按白名单生成，包含目录路由与 404。MCP 发布目录由 scripts/worker-assets.mjs 校验摘要后生成。两者都不应包含作品后台快照、平台凭据或开发工作区。GPT Actions 的本地样例不随官网部署。

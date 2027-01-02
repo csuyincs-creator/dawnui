@@ -11,27 +11,27 @@
   // theme before first paint: saved choice, else light
   (function () { var t = localStorage.getItem('dawnui-theme') || localStorage.getItem('uim-site-theme'); document.documentElement.dataset.theme = t || 'light'; })();
 </script>
-<!-- the library: the rules its components rely on, and every set's CSS -->
-<link rel="stylesheet" href="lib/base.css">
-<link rel="stylesheet" href="lib/set-04.css">
-<link rel="stylesheet" href="lib/set-05.css">
-<link rel="stylesheet" href="lib/set-06.css">
-<link rel="stylesheet" href="lib/set-07/kit.css">
-<link rel="stylesheet" href="lib/set-08.css">
-<link rel="stylesheet" href="lib/set-09.css">
-<link rel="stylesheet" href="lib/set-11.css?v=205b">
-<link rel="stylesheet" href="lib/set-12.css">
-<link rel="stylesheet" href="lib/set-13.css">
-<link rel="stylesheet" href="lib/set-14.css">
-<link rel="stylesheet" href="lib/round/outfit.css">
-<link rel="stylesheet" href="site/site.css?v=release495mit">
-<link rel="stylesheet" href="site/moss.css">
-<link rel="stylesheet" href="site/library.css?v=agents2"><script>if(!localStorage.getItem("uim-lang"))localStorage.setItem("uim-lang","zh");document.documentElement.dataset.mode=location.hash==="#creative"?"creative":["#apps","#web"].includes(location.hash)?"apps":"parts"</script><link rel="stylesheet" href="insights/traffic.css?v=rum3-hours"></head>
+<!-- the collections of the eight featured components -->
+<link rel="preload" as="style" href="lib/set-06.css?v=550f3456b9">
+<link rel="preload" as="script" href="lib/set-14-site.js?v=8a3a2aa169">
+<link rel="preload" as="script" href="lib/set-06.js?v=3e189b603b">
+<link rel="preload" as="script" href="lib/round/runtime.js?v=b703fb1548">
+<link rel="preload" as="script" href="lib/round/gestures.js?v=01f88b2952">
+<link rel="preload" as="script" href="lib/round/miniature.js?v=5bc0d17c30">
+<link rel="preload" as="script" href="lib/round/orbit.js?v=3bf75d52eb">
+<link rel="preload" as="script" href="lib/round/scale.js?v=8c816867f3">
+<!-- the library: the rules its components rely on; site/library-loader.js adds each set's CSS here -->
+<link rel="stylesheet" href="lib/base.css?v=d76914c6f1">
+<link rel="stylesheet" href="lib/set-05.css?v=f92956b95d">
+<link rel="stylesheet" href="lib/set-14.css?v=bb14fce4dc">
+<link rel="stylesheet" href="site/site.css?v=86553d200a">
+<link rel="stylesheet" href="site/moss.css?v=1573d2c15c">
+<link rel="stylesheet" href="site/library.css?v=e0d76f6030"><script>if(!localStorage.getItem("uim-lang"))localStorage.setItem("uim-lang","zh");document.documentElement.dataset.mode=location.hash==="#creative"?"creative":["#apps","#web"].includes(location.hash)?"apps":"parts"</script><link rel="stylesheet" href="insights/traffic.css?v=a2e9b52fe3"></head>
 <body data-page="home">
 
 <header class="hp-nav">
   <div class="hp-nav-in">
-    <a class="hp-brand" href="#top" aria-label="DawnUI">
+    <a class="hp-brand" href="#top" aria-label="DawnUI Free">
       <svg class="hp-brand-mark" viewBox="0 0 44 22.9" width="29" height="15" aria-hidden="true">
         <rect width="32" height="10" rx="5" fill="currentColor"/>
         <circle class="hp-dawn" cx="39" cy="5" r="5"/>
@@ -309,72 +309,17 @@
   </div>
 </div>
 
-<!-- the library, unchanged: core first, then each set (set 07 is one file per component) -->
-<script src="lib/core.js?v=pair17" defer></script>
-<script src="lib/set-04.js" defer></script>
-<script src="lib/set-05.js" defer></script>
-<script src="lib/set-06.js" defer></script>
-<script src="lib/set-07/kit.js?v=pc13" defer></script>
-<script src="lib/set-07/01-vernier-slider.js" defer></script>
-<script src="lib/set-07/02-number-scrub.js" defer></script>
-<script src="lib/set-07/03-push-range.js" defer></script>
-<script src="lib/set-07/04-log-duration.js" defer></script>
-<script src="lib/set-07/05-tape-picker.js" defer></script>
-<script src="lib/set-07/06-ring-range.js" defer></script>
-<script src="lib/set-07/07-fisheye-list.js" defer></script>
-<script src="lib/set-07/08-safe-triangle-menu.js" defer></script>
-<script src="lib/set-07/09-split-button.js" defer></script>
-<script src="lib/set-07/10-tristate-check.js" defer></script>
-<script src="lib/set-07/11-swipe-check.js" defer></script>
-<script src="lib/set-07/12-sort-header.js" defer></script>
-<script src="lib/set-07/13-format-mask.js" defer></script>
-<script src="lib/set-07/14-ghost-complete.js" defer></script>
-<script src="lib/set-07/15-token-search.js" defer></script>
-<script src="lib/set-07/16-hotkey-recorder.js" defer></script>
-<script src="lib/set-07/17-count-ring.js" defer></script>
-<script src="lib/set-07/18-inline-edit.js" defer></script>
-<script src="lib/set-07/19-intent-tooltip.js" defer></script>
-<script src="lib/set-07/20-tree-branch.js" defer></script>
-<script src="lib/set-07/21-find-bar.js" defer></script>
-<script src="lib/set-07/22-index-scrubber.js" defer></script>
-<script src="lib/set-07/23-ellipsis-pager.js" defer></script>
-<script src="lib/set-07/24-sibling-crumbs.js" defer></script>
-<script src="lib/set-07/25-detent-stepper.js" defer></script>
-<script src="lib/set-07/26-aspect-lock.js" defer></script>
-<script src="lib/set-07/27-unit-toggle.js" defer></script>
-<script src="lib/set-07/28-reset-dot.js" defer></script>
-<script src="lib/set-07/29-optimistic-switch.js" defer></script>
-<script src="lib/set-07/30-guarded-switch.js" defer></script>
-<script src="lib/set-07/31-priority-toolbar.js" defer></script>
-<script src="lib/set-07/32-shortcut-reveal.js" defer></script>
-<script src="lib/set-07/33-peek-link.js" defer></script>
-<script src="lib/set-07/34-dismiss-chip.js" defer></script>
-<script src="lib/set-07/35-spotlight-hint.js" defer></script>
-<script src="lib/set-07/36-snooze-picker.js" defer></script>
-<script src="lib/set-08.js" defer></script>
-<script src="lib/set-10.js" defer></script>
-<script src="lib/set-09.js" defer></script>
-<script src="lib/set-11.js?v=205b" defer></script>
-<script src="lib/set-12.js" defer></script>
-<script src="lib/set-13.js" defer></script>
-<script src="lib/set-14-site.js?v=mobile1" defer></script>
-<script src="lib/set-15/kit.js" defer></script>
-<script src="lib/set-15.js" defer></script>
-<script src="lib/set-16.js" defer></script>
-<script src="lib/set-17.js" defer></script>
-<script src="lib/round/runtime.js" defer></script>
-<script src="lib/round/gestures.js" defer></script>
-<script src="lib/round/orbit.js" defer></script>
-<script src="lib/round/miniature.js" defer></script>
-<script src="lib/round/scale.js" defer></script>
-<script src="lib/round/light.js" defer></script>
-<script src="site/round.js" defer></script>
+<!-- the library: core, the theme switch's set, then the list of components. Other sets load on demand. -->
+<script src="lib/core.js?v=fa3d9a5faa" defer></script>
+<script src="lib/set-05.js?v=47622fe92c" defer></script>
+<script src="site/library-manifest.js?v=74edc064a8" defer></script>
+<script src="site/library-loader.js?v=336398a1f6" defer></script>
 <!-- the website -->
-<script src="site/catalog.js?v=release495" defer></script>
-<script src="site/nav.js?v=release495" defer></script>
-<script src="site/gallery.js?v=release495mit" defer></script>
-<script src="site/home.js?v=release495mit" defer></script>
-<script src="site/moss.js?v=mobile1" defer></script><script src="web/catalog.js?v=analytics10" defer></script><script src="site/library.js?v=mobile1" defer></script>
-<script src="insights/quality.js?v=rum3-hours" defer></script><script src="insights/traffic.js?v=rum3-hours" defer></script>
+<script src="site/catalog.js?v=78a9dfd0a8" defer></script>
+<script src="site/nav.js?v=c0d28de14d" defer></script>
+<script src="site/gallery.js?v=aa88bbb84c" defer></script>
+<script src="site/home.js?v=04ec3acb5e" defer></script>
+<script src="site/moss.js?v=83b3464e28" defer></script><script src="web/catalog.js?v=608bdcac3f" defer></script><script src="site/library.js?v=4b2e1834c2" defer></script>
+<script src="insights/quality.js?v=f45ecef2d0" defer></script><script src="insights/traffic.js?v=fd6c8f860d" defer></script>
 </body>
 </html>

@@ -106,7 +106,7 @@
       : null;
     const ok = e => (!state.type || e.type === state.type) && (!state.set || e.set.id === state.set)
       && (!state.mode || MODES[state.mode].test(e))
-      && (axis ? e.it.axis === axis : words.every(w => e.text.includes(w)));
+      && (axis ? e.it.axis?.[0] === axis[0] : words.every(w => e.text.includes(w)));
     shown = ordered.filter(ok);
     // Remove prior results from the live DOM without destroying their saved component state.
     featured?.remove();

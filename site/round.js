@@ -1,9 +1,9 @@
 /* Connect the round collection cards to the library and the single-file viewer. */
 (() => {
   const sets = [
-    { id: 'miniature', no: '12', name: { en: 'Miniature', zh: '微缩' }, variable: 'DawnMiniature', cards: DawnMiniature },
-    { id: 'scale', no: '13', name: { en: 'Scale', zh: '刻度' }, variable: 'DawnScale', cards: DawnScale },
-    { id: 'light', no: '14', name: { en: 'Light', zh: '轻巧' }, variable: 'DawnLight', cards: DawnLight },
+    { id: 'miniature', no: '12', name: { en: 'Miniature', zh: '微缩' }, variable: 'DawnMiniature', cards: () => DawnMiniature },
+    { id: 'scale', no: '13', name: { en: 'Scale', zh: '刻度' }, variable: 'DawnScale', cards: () => DawnScale },
+    { id: 'light', no: '14', name: { en: 'Light', zh: '轻巧' }, variable: 'DawnLight', cards: () => DawnLight },
   ];
 
   function selectCard(source, index) {
@@ -91,10 +91,12 @@ syncLanguage();
 `;
   }
 
-  for (const set of sets) {
+  // site/library-loader.js calls this once a collection's own file has loaded.
+  window.registerRoundSet = id => {
+    const set = sets.find(s => s.id === id);
     const register = UIM.addSet({ id: set.id, no: set.no, name: set.name });
     const source = UIM.sets.at(-1);
-    set.cards.forEach((card, index) => {
+    set.cards().forEach((card, index) => {
       const build = stage => {
         const canvas = card.build(stage, {
           interactive: () => stage.parentNode === Z.inner,
@@ -112,5 +114,5 @@ syncLanguage();
         standalone: (_, read) => standalone(card, set, index, read),
       });
     });
-  }
+  };
 })();

@@ -2,7 +2,8 @@
    animation clock, and the nav (language, theme, source link).
    Everything is built on the library as published: lib/core.js registers the sets and drives the zoom
    viewer (openZoom / closeZoom move the live component into the dialog and back), and the set files
-   build the components. Load order: lib/core.js, the set files, site/catalog.js, site/nav.js, this file, the page. */
+   build the components. Load order: lib/core.js, lib/set-05.js (the theme switch), site/library-manifest.js,
+   site/library-loader.js, site/catalog.js, site/nav.js, this file, the page. Other sets load on demand. */
 const Gallery = (() => {
   const SITE = Nav.SITE;
 
@@ -65,9 +66,24 @@ const Gallery = (() => {
     const {it}=e;
     if(it.card&&!it.card.classList.contains('lent')&&it.stage.parentNode!==it.card)it.card.insertBefore(it.stage,it.card.querySelector('.label'));
   }
+  /* The manifest lists every component; its set's code arrives the first time one is needed. */
+  const near=new Set();
+  const ready=e=>typeof e.it.build==='function';
+  async function hydrate(e){
+    if(ready(e))return;
+    await DawnLibrary.load(e.sid);
+    // MOSS shows a copy of an entry, which the set file cannot fill in by itself.
+    const source=UIM.sets.find(s=>s.id===e.sid).items[e.i];
+    if(source!==e.it)for(const k in source)if(!(k in e.it))e.it[k]=source[k];
+  }
+  const inViewer=e=>Z.open&&Z.set.items[Z.i]===e.it;
   function build(e){
     ensureStage(e);
     if(e.built)return;
+    if(!ready(e)){
+      hydrate(e).then(()=>{if(near.has(e)||inViewer(e))build(e)},err=>console.error('['+e.sid+'] '+e.it.en,err));
+      return;
+    }
     e.built=true;UIM.building=e.sid;
     const start=ticks.length;
     try{e.it.build(e.it.stage)}catch(err){console.error('['+e.sid+'] '+e.it.en,err)}
@@ -81,7 +97,7 @@ const Gallery = (() => {
     for(const x of list){const e=x.target._e;if(x.isIntersecting)onScreen.add(e);else onScreen.delete(e)}
   });
   const io=new IntersectionObserver(list=>{
-    for(const x of list)if(x.isIntersecting)build(x.target._e);
+    for(const x of list){const e=x.target._e;if(x.isIntersecting){near.add(e);build(e)}else near.delete(e)}
   },{rootMargin:'200px 0px'});
   const farIO=new IntersectionObserver(list=>{
     for(const x of list){
@@ -180,8 +196,8 @@ const Gallery = (() => {
      component's own CSS and JS inlined next to the trimmed core, so the file runs with nothing else
      on disk. Sets 04/05/06/08 ship as one file per set and are cut down to the one def(...) call;
      set 07 is one file per component already. */
-  const libRoot = new URL(document.querySelector('link[href$="lib/base.css"]')
-    ? document.querySelector('link[href$="lib/base.css"]').href
+  const libRoot = new URL(document.querySelector('link[href*="lib/base.css"]')
+    ? document.querySelector('link[href*="lib/base.css"]').href
     : new URL('lib/base.css', location.href).href);
   const fileCache = new Map();
   const libText = p => {
@@ -309,6 +325,7 @@ const Gallery = (() => {
   }
 
   async function componentSnippet(e) {
+    await hydrate(e);
     if (e.it.standalone) return e.it.standalone(e.it.stage, libText);
     const key = `${e.sid}:${e.i}`;
     if (!fullCache.has(key)) {
@@ -380,6 +397,7 @@ UIM.building = null;
     try {
       const text = await fullSnippet(e);
       if (seq !== fillSeq || !Z.open) return;
+      reset.hidden = !e.it.reset;
       zCode.textContent = text;
       if (zCopyFull) zCopyFull.disabled = false;
       if (zDownload && e.it.round) zDownload.disabled = false;
@@ -390,18 +408,27 @@ UIM.building = null;
     }
   }
   /* list: the entries the page is showing, in order; ← → move through them. */
+  let showSeq = 0;
+  function showInViewer(e, present) {
+    const seq = ++showSeq;
+    const show = () => {
+      if (seq !== showSeq) return;
+      build(e);
+      present();
+      fill();
+    };
+    // Build in the tile before lending the stage to the viewer, as components measure themselves.
+    if (ready(e)) show(); else hydrate(e).then(show, show);
+  }
   function open(list, e) {
     const i = Math.max(0, list.indexOf(e));
-    build(list[i]);
-    openZoom({ id: 'site', no: '', items: list.map(x => x.it) }, i);
-    fill();
+    showInViewer(list[i], () => openZoom({ id: 'site', no: '', items: list.map(x => x.it) }, i));
   }
   function go(d) {
     if (!Z.open) return;
     const n = Z.set.items.length, j = (Z.i + d + n) % n;
-    build(Z.set.items[j]._e);
-    openZoom(Z.set, j);
-    fill();
+    const set = Z.set;
+    showInViewer(set.items[j]._e, () => { if (Z.open && Z.set === set) openZoom(set, j); });
   }
   document.addEventListener('langchange', fill); // core.js refills the title and text first
   Z.el.addEventListener('click', ev => { if (ev.target === Z.el) closeZoom(); });

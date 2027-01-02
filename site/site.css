@@ -58,6 +58,13 @@ a { color: inherit; }
 /* the logo's orange dot is the sun: it rises a little on hover */
 .hp-dawn { fill: var(--dawn); transform-box: fill-box; transform-origin: center; transition: transform .45s var(--pop); }
 .hp-brand:hover .hp-dawn { transform: translateY(-2.5px) scale(1.08); }
+/* the edition, set like the PRO mark on DawnUI Pro */
+.hp-nav .hp-brand::after {
+  content: "FREE"; font: 750 10px/1.05 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .055em;
+  color: #1b1007; background: #ff9b52; padding: 4px 5px 3px; border-radius: 5px; margin-left: -3px;
+}
+@media (max-width: 540px) { .hp-nav .hp-brand::after { margin-left: 0; font-size: 9px; } }
+@media (max-width: 365px) { .hp-nav .hp-brand::after { padding-inline: 3px; font-size: 8px; } }
 .hp-links { display: flex; justify-content: center; gap: 4px; }
 .hp-links a { padding: 7px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: var(--fg2); transition: color .2s, background .2s; }
 .hp-links a:hover, .hp-links a[aria-current="page"] { color: var(--fg); background: var(--chip); }
